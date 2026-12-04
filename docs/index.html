@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DepAudit — HACKRISE'26 (INR 1,000)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="head">
+      <div>
+        <div class="tags"><span class="tg tg-acc">HACKRISE'26 (INR 1,000)</span><span class="tg">JAVA 17 SBOM AUDITOR</span></div>
+        <h1>DepAudit</h1>
+        <p class="sub">Transitive SBOM reachability & license policy auditor that blocks reachable critical CVEs and GPL leaks while filtering dead-code alert noise.</p>
+      </div>
+      <div class="kpis">
+        <div class="k"><span class="kl">Release Gate</span><strong class="kv" id="k1">—</strong></div>
+        <div class="k"><span class="kl">Reachable Crit CVEs</span><strong class="kv" id="k2">—</strong></div>
+        <div class="k"><span class="kl">Dead Noise Filtered</span><strong class="kv" id="k3">—</strong></div>
+      </div>
+    </header>
+    <section class="ctrl" id="ctrl-panel">
+      <button class="btn active" id="b-block">Audit Production SBOM (Block Reachable CVE + GPL)</button>
+      <button class="btn" id="b-clean">Post-Patch Clean SBOM (Allow Release)</button>
+    </section>
+    <section class="card" id="main-panel">
+      <h2>Deterministic Audit &amp; Verification Output</h2>
+      <div id="rows" class="rows"></div>
+    </section>
+  </div>
+  <script src="dist/main.js"></script>
+</body>
+</html>
