@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DepAudit — HACKRISE'26 (INR 1,000)</title>
+  <title>DepAudit — Dependency-Graph SBOM &amp; SPDX Policy Gate (HACKRISE'26)</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -11,24 +11,43 @@
   <div class="shell">
     <header class="head">
       <div>
-        <div class="tags"><span class="tg tg-acc">HACKRISE'26 (INR 1,000)</span><span class="tg">JAVA 17 SBOM AUDITOR</span></div>
+        <div class="tags">
+          <span class="tg tg-acc">HACKRISE'26</span>
+          <span class="tg">JAVA 17 + JS 1:1 PARITY</span>
+          <span class="tg" id="engine-mode">Initializing...</span>
+        </div>
         <h1>DepAudit</h1>
-        <p class="sub">Transitive SBOM reachability & license policy auditor that blocks reachable critical CVEs and GPL leaks while filtering dead-code alert noise.</p>
+        <p class="sub">Zero-dependency SBOM package dependency-graph reachability, SPDX OR/AND license policy, and time-bounded VEX waiver release gate.</p>
       </div>
       <div class="kpis">
         <div class="k"><span class="kl">Release Gate</span><strong class="kv" id="k1">—</strong></div>
-        <div class="k"><span class="kl">Reachable Crit CVEs</span><strong class="kv" id="k2">—</strong></div>
-        <div class="k"><span class="kl">Dead Noise Filtered</span><strong class="kv" id="k3">—</strong></div>
+        <div class="k"><span class="kl">Reachable Blocking</span><strong class="kv" id="k2">—</strong></div>
+        <div class="k"><span class="kl">Unreachable Filtered</span><strong class="kv" id="k3">—</strong></div>
+        <div class="k"><span class="kl">License Policy</span><strong class="kv" id="k4">—</strong></div>
       </div>
     </header>
-    <section class="ctrl" id="ctrl-panel">
-      <button class="btn active" id="b-block">Audit Production SBOM (Block Reachable CVE + GPL)</button>
-      <button class="btn" id="b-clean">Post-Patch Clean SBOM (Allow Release)</button>
-    </section>
-    <section class="card" id="main-panel">
-      <h2>Deterministic Audit &amp; Verification Output</h2>
-      <div id="rows" class="rows"></div>
-    </section>
+
+    <section class="ctrl" id="ctrl-panel" aria-label="SBOM Presets"></section>
+    <p class="preset-desc" id="preset-desc"></p>
+
+    <div class="grid-two">
+      <section class="card" id="editor-panel">
+        <div class="card-head">
+          <h2>SBOM JSON Input (Contract <code>depaudit.v2</code>)</h2>
+          <button class="btn active" id="btn-run" type="button">Run Deterministic Audit</button>
+        </div>
+        <textarea id="sbom-input" class="code-box" rows="18" spellcheck="false" aria-label="SBOM JSON payload"></textarea>
+      </section>
+
+      <section class="card" id="main-panel">
+        <h2>Deterministic Audit &amp; Dependency-Path Witness</h2>
+        <div id="rows" class="rows"></div>
+      </section>
+    </div>
+
+    <footer class="disclosure">
+      <strong>Scope &amp; Honest Disclosure:</strong> DepAudit computes <em>package-level dependency-graph reachability</em> from declared entrypoints (BFS shortest path); it does not perform JVM bytecode call-graph, Spring DI, or reflection static analysis. All built-in presets are synthetic fixtures for deterministic verification. In production CI enforcement, <code>audit_date</code> and <code>waivers</code> must be injected from trusted pipeline configuration rather than untrusted PR payloads. Built with AI-assisted engineering; all core algorithms and tests are human-verified.
+    </footer>
   </div>
   <script src="dist/main.js"></script>
 </body>
